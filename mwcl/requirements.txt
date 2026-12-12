@@ -1,0 +1,7 @@
+PySide6-Fluent-Widgets[full]
+requests
+async-mc-launcher-core
+MC-UUID-WMCL
+aiohttp
+packaging
+DPMCL
