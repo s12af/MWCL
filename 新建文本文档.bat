@@ -1,4 +1,3 @@
-
 git config --global user.name "s12af"
 git config --global user.email "362561880+s12af@users.noreply.github.com"
 
