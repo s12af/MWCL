@@ -4,3 +4,4 @@ git add .
 git commit -m "Initial commit: MC Launcher source code, GPL‑v3"
 git branch -M main
 git push -u origin main
+pause
