@@ -222,6 +222,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+config
+.minecraft
 python312
 开发版.bat
 wheel
+新建文本文档.bat
+PCL
+Plain Craft Launcher 2.exe

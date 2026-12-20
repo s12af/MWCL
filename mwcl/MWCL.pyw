@@ -3,6 +3,7 @@ import os
 import importlib.util
 import ctypes
 import traceback
+import subprocess
 from VERSION.VERSION import NAME_BIG
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 from PySide6.QtCore import Qt
@@ -13,6 +14,8 @@ from qfluentwidgets import (
     InfoBar, InfoBarPosition, MSFluentWindow
 )
 
+script_path = os.path.join(os.path.dirname(__file__), "xiazai.py")
+subprocess.Popen([sys.executable, script_path])
 
 # ==========================================
 # 插件基类

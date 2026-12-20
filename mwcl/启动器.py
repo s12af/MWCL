@@ -13,7 +13,7 @@ def show_splash_and_launch():
 
     python_exe = os.path.join(current_dir, "python312", "pythonw.exe")
     main_script = os.path.join(current_dir, "MWCL.pyw")
-    splash_img = os.path.join(current_dir, "icon.png")
+    splash_img = os.path.join(current_dir, "png", "icon.png")
     ready_flag = os.path.join(current_dir, ".launcher_ready")
 
     # 检查核心文件是否存在

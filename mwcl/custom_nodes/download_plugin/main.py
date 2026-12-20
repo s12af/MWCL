@@ -4,7 +4,7 @@ import json
 from PySide6 import QtCore, QtWidgets
 from qfluentwidgets import EditableComboBox, PrimaryPushButton, BodyLabel, ProgressBar, LineEdit
 
-# 强行把同目录加入 sys.path
+# 【保持不变】强行把同目录（bin文件夹）加入 sys.path
 current_dir = os.path.dirname(os.path.abspath(__file__))
 if current_dir not in sys.path:
     sys.path.insert(0, current_dir)
@@ -24,9 +24,14 @@ class Plugin(BasePlugin):
         super().__init__(parent)
         self.plugin_name = "版本列表"
         
-        self.base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        # 【修正】：在原有的基础上再套一层 dirname，使 base_dir 向上移动一级
+        # 原逻辑：向上3级 -> 新逻辑：向上4级
+        self.base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        
+        # 这些路径会自动基于新的 base_dir 生成
         self.json_path = os.path.join(self.base_dir, "version_manifest.json")
         self.mc_dir = os.path.join(self.base_dir, ".minecraft")
+        
         self.dl_thread = None
 
         self.timer = QtCore.QTimer(self)
@@ -83,7 +88,7 @@ class Plugin(BasePlugin):
         self.button.clicked.connect(test_slot)
 
     def load_json(self):
-        # 完全保持旧版逻辑不变
+        # 保持逻辑不变
         if not os.path.exists(self.json_path):
             return
         try:
@@ -111,11 +116,9 @@ class Plugin(BasePlugin):
             self.status_label.setText("正在下载中，请勿重复点击！")
             return
 
-        # 如果没填名字，默认用版本号
         instance_name = custom_name if custom_name else version
         
         self.status_label.setText(f"准备下载: {version}")
-        # 发射两个参数
         self.download_requested.emit(version, instance_name)
 
     def execute_download(self, real_version: str, instance_name: str):
@@ -124,13 +127,12 @@ class Plugin(BasePlugin):
             self.button.setText("正在下载...")
             self.button.setEnabled(False)
             self.combo.setEnabled(False)
-            self.name_input.setEnabled(False) # 禁用输入框
+            self.name_input.setEnabled(False)
             
-            # 显示并重置进度条
             self.progress_bar.show()
             self.progress_bar.setValue(0)
             
-            # 【修改】传给 DownloadThread 两个参数
+            # 传递更新后的 base_dir
             self.dl_thread = downloader.DownloadThread(real_version, instance_name, self.base_dir, self.mc_dir)
             self.dl_thread.finished_signal.connect(self.on_finished)
             self.dl_thread.progress_signal.connect(self.update_progress)
@@ -146,7 +148,7 @@ class Plugin(BasePlugin):
     def on_finished(self, success: bool, msg: str):
         self.button.setEnabled(True)
         self.combo.setEnabled(True)
-        self.name_input.setEnabled(True) # 恢复输入框
+        self.name_input.setEnabled(True)
         
         if success:
             self.status_label.setText(f"🎉 {msg}")

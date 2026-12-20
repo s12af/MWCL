@@ -21,7 +21,7 @@ class DownloadThread(QThread):
         
         # 寻找 aria2c
         if os.name == "nt":
-            self.aria2_path = os.path.join(self.base_dir, "bin", "aria2c.exe")
+            self.aria2_path = os.path.join(self.base_dir, "mwcl", "bin", "aria2c.exe")
         else:
             local_aria2 = os.path.join(self.base_dir, "bin", "aria2c")
             self.aria2_path = local_aria2 if os.path.exists(local_aria2) else (shutil.which("aria2c") or "aria2c")
